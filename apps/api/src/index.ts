@@ -17,9 +17,17 @@ export type Env = {
 const app = new Hono<{ Bindings: Env }>();
 
 app.use('*', logger());
-app.use('*', cors({ origin: '*', allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'] }));
+app.use(
+  '*',
+  cors({
+    origin: ['http://localhost:5173', 'https://replyright.app'],
+    allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowHeaders: ['Content-Type', 'Authorization'],
+  })
+);
 
-app.get('/', (c) => c.json({ status: 'ok', service: 'ReplyRight API' }));
+// Health check
+app.get('/', (c) => c.json({ status: 'ok', service: 'replyright-api', version: '0.1.0' }));
 
 app.route('/auth', authRouter);
 app.route('/business', businessRouter);

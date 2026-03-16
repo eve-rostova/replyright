@@ -165,7 +165,7 @@ export function ReviewDetail() {
               <textarea
                 value={refinement}
                 onChange={(e) => setRefinement(e.target.value)}
-                placeholder='e.g. "Make it shorter" or "Mention we'll offer a discount"'
+                placeholder={`e.g. "Make it shorter" or "Mention we'll offer a discount"`}
                 className="w-full border border-gray-300 rounded-2xl px-4 py-3 text-sm resize-none h-20 focus:outline-none focus:border-blue-500"
               />
               <div className="flex gap-2 mt-2">
